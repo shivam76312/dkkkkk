@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Agro Vision 360 Dark Theme Design System */
+    --background: 217 22% 8%;  /* #0D1117 */
+    --background-end: 213 17% 13%; /* #1A1F25 */
+    --foreground: 120 100% 95%; /* Light text */
+
+    --card: 217 22% 10%;
+    --card-foreground: 120 100% 95%;
+
+    --popover: 217 22% 10%;
+    --popover-foreground: 120 100% 95%;
+
+    --primary: 120 100% 75%; /* Neon green #7FFF80 */
+    --primary-foreground: 217 22% 8%;
+
+    --secondary: 35 60% 50%; /* Earthy accent */
+    --secondary-foreground: 120 100% 95%;
+
+    --muted: 217 22% 15%;
+    --muted-foreground: 120 20% 70%;
+
+    --accent: 120 100% 75%;
+    --accent-foreground: 217 22% 8%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 120 100% 95%;
+
+    --border: 217 22% 20%;
+    --input: 217 22% 15%;
+    --ring: 120 100% 75%;
+
+    --radius: 1rem;
+
+    /* Glassmorphism effects */
+    --glass-bg: 217 22% 12% / 0.7;
+    --glass-border: 120 100% 75% / 0.2;
+    --glass-shadow: 120 100% 75% / 0.1;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(120 100% 75%), hsl(120 100% 85%));
+    --gradient-bg: linear-gradient(180deg, hsl(217 22% 8%), hsl(213 17% 13%));
+    --gradient-card: linear-gradient(135deg, hsl(217 22% 12% / 0.7), hsl(217 22% 15% / 0.5));
+    
+    /* Shadows */
+    --shadow-glow: 0 0 30px hsl(120 100% 75% / 0.3);
+    --shadow-card: 0 8px 32px hsl(120 100% 75% / 0.1);
+    
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-['Poppins',sans-serif];
+    background: linear-gradient(180deg, hsl(var(--background)), hsl(var(--background-end)));
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  /* Glassmorphism card effect */
+  .glass-card {
+    @apply backdrop-blur-xl bg-card/70 border border-primary/20 rounded-2xl shadow-lg;
+    box-shadow: 0 8px 32px hsl(var(--glass-shadow));
+  }
+  
+  /* Glowing button effect */
+  .glow-button {
+    @apply relative overflow-hidden;
+    transition: var(--transition-smooth);
+  }
+  
+  .glow-button:hover {
+    box-shadow: var(--shadow-glow);
+    transform: translateY(-2px);
+  }
+  
+  /* Smooth hover lift */
+  .hover-lift {
+    transition: var(--transition-smooth);
+  }
+  
+  .hover-lift:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-card);
+  }
+}
